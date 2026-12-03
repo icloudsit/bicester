@@ -1,6 +1,13 @@
 Options -Indexes
 DirectoryIndex index.html
 
+# Keep repository notes off the public site.
+<IfModule mod_authz_core.c>
+  <Files "README.md">
+    Require all denied
+  </Files>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
