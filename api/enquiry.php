@@ -8,10 +8,10 @@ function respond(int $status, string $title, string $message): void
     header('Content-Type: text/html; charset=UTF-8');
     header('X-Content-Type-Options: nosniff');
     header('Cache-Control: no-store');
-    header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+    header("Content-Security-Policy: default-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
     echo '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'
-        . $title . ' | Bicester Windows and Doors</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:42rem;margin:8vh auto;padding:0 1.2rem;color:#12203b}a{color:#1743c7}code{background:#eef3fb;padding:.15rem .3rem}</style></head><body><h1>'
-        . $title . '</h1>' . $message . '<p><a href="/contact/">Return to contact</a></p></body></html>';
+        . $title . ' | Bicester Windows and Doors</title><link rel="stylesheet" href="/style.css"></head><body><main id="main" class="wrap section"><span class="kicker">ENQUIRY</span><h1>'
+        . $title . '</h1>' . $message . '<p><a class="btn" href="/contact/">Return to contact</a></p></main></body></html>';
     exit;
 }
 

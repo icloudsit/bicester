@@ -13,15 +13,32 @@ DirectoryIndex index.html
   RewriteRule ^api/enquiry/?$ api/enquiry.php [L,QSA]
 </IfModule>
 
+# Preserve established WordPress URLs with relevant replacements.
+RedirectMatch 301 ^/contact-us/?$ /contact/
+RedirectMatch 301 ^/double-glazing-windows/?$ /double-glazing/
+RedirectMatch 301 ^/upvc-french-doors/?$ /french-doors/
+RedirectMatch 301 ^/upvc-sash-windows/?$ /upvc-windows/
+RedirectMatch 301 ^/tilt-and-turn-upvc-window/?$ /upvc-windows/
+RedirectMatch 301 ^/flush-casement-windows/?$ /upvc-windows/
+RedirectMatch 301 ^/upvc-fitters-bicester/?$ /upvc-windows/
+RedirectMatch 301 ^/upvc-front-doors/?$ /doors/
+RedirectMatch 301 ^/solidor-doors/?$ /composite-doors/
+RedirectMatch 301 ^/spitfire-doors/?$ /composite-doors/
+RedirectMatch 301 ^/composite-windows/?$ /windows/
+RedirectMatch 301 ^/timber-doors/?$ /doors/
+RedirectMatch 301 ^/roof-lanterns/?$ /
+RedirectMatch 301 ^/conservatories/?$ /
+RedirectMatch 301 ^/oxfordshire/?$ /about/
+RedirectMatch 301 ^/sitemap_index.xml$ /sitemap.xml
+RedirectMatch 301 ^/page-sitemap1.xml$ /sitemap.xml
+RedirectMatch 301 ^/wp-sitemap.xml$ /sitemap.xml
+
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
   Header always set Content-Security-Policy "default-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'; frame-ancestors 'none'"
-
-  # Staging guard. Remove this line only after production approval.
-  Header always set X-Robots-Tag "noindex, nofollow"
 
   <FilesMatch "\.(css|jpe?g|png|webp|svg|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"

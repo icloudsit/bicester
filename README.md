@@ -1,67 +1,77 @@
-# Bicester Windows and Doors deployment package
+# Bicester Windows and Doors deployment
 
-This repository contains the built static site and a PHP enquiry endpoint. It is prepared for a **staging** deployment first.
+This repository contains the production static site and PHP enquiry endpoint for `bicesterwindowsanddoors.co.uk`.
 
-## Important
+## Deployment
 
-Do not deploy this over the live WordPress `public_html` yet. The existing site has URLs that are not preserved by this build, including `/contact-us/`, `/double-glazing-windows/`, `/upvc-french-doors/` and several product pages. Replacing it without a URL map, redirects and a tested backup would break existing links.
+- GitHub: `https://github.com/icloudsit/bicester.git`
+- Branch: `main`
+- Hostinger install path: the live domain's `public_html`
+- The repository root contains `index.html`; Hostinger should deploy the repository root directly.
 
-The build is intentionally `noindex,nofollow` and `robots.txt` disallows crawling. The `.htaccess` also sends `X-Robots-Tag: noindex, nofollow`. This is a staging guard, not a production setting.
+## Included
 
-## What is included
-
-- `index.html` and the service, gallery, about and contact pages.
-- `style.css` and `images/`.
-- `api/enquiry.php`, which receives the form and sends to `info@bicesterwindowsanddoors.co.uk` using PHP `mail()`.
-- `.htaccess`, which routes `/api/enquiry` to the PHP endpoint, forces HTTPS and adds security headers.
+- Home, windows, doors, gallery, about, contact and privacy pages.
+- `style.css`, images, logo, FENSA badge and Google review badge.
+- `sitemap.xml` and `robots.txt` allowing indexing.
+- Legacy URL redirects in `.htaccess` for the existing WordPress routes.
+- `api/enquiry.php` for the quote form.
 - `404.html`.
-- `robots.txt` with staging disallow.
+- Security headers and HTTPS redirect in `.htaccess`.
 
-## Hostinger staging setup
+## Legacy URL redirects
 
-1. Create a staging subdomain in Hostinger, for example `staging.bicesterwindowsanddoors.co.uk`.
-2. Enable the free SSL certificate for that subdomain.
-3. In hPanel, open **Advanced → GIT** and create a repository.
-4. Connect the GitHub repository `icloudsit/bicester`, branch `main`.
-5. Set the install path to the staging subdomain's `public_html`, not the live domain.
-6. Deploy and open the staging URL.
-7. Test every page, the quote form and a real test enquiry to `info@bicesterwindowsanddoors.co.uk`.
-8. Check that `X-Robots-Tag` and `robots.txt` prevent indexing.
+The `.htaccess` redirects established routes including:
 
-## Enquiry endpoint
+- `/contact-us/` to `/contact/`
+- `/double-glazing-windows/` to `/double-glazing/`
+- `/upvc-french-doors/` to `/french-doors/`
+- `/upvc-sash-windows/`, `/tilt-and-turn-upvc-window/`, `/flush-casement-windows/` and `/upvc-fitters-bicester/` to `/upvc-windows/`
+- `/upvc-front-doors/` to `/doors/`
+- `/solidor-doors/` and `/spitfire-doors/` to `/composite-doors/`
+- `/composite-windows/` to `/windows/`
+- `/timber-doors/` to `/doors/`
+- `/roof-lanterns/` and `/conservatories/` to `/`
+- `/oxfordshire/` to `/about/`
+- Old sitemap URLs to `/sitemap.xml`
 
-The form posts to `/api/enquiry`. The `.htaccess` rewrite sends it to `api/enquiry.php`. The PHP endpoint:
+## Form endpoint
 
-- validates the required fields and consent;
-- rejects line breaks in header fields and oversized requests;
+The form posts to `/api/enquiry`. `.htaccess` rewrites that to `api/enquiry.php`. The endpoint:
+
+- validates fields, consent, sizes and header safety;
 - uses a honeypot;
-- sends to `info@bicesterwindowsanddoors.co.uk`;
-- returns a success page only when PHP `mail()` accepts the message;
-- returns a clear failure if mail is unavailable.
+- sends to `info@bicesterwindowsanddoors.co.uk` via PHP `mail()`;
+- returns success only when `mail()` accepts the message;
+- returns a clear failure otherwise.
 
-Hostinger must allow PHP `mail()`. If it does not, the endpoint returns a failure rather than a false success. In that case, replace it with a Hostinger SMTP/PHPMailer adapter and test again.
+No SMTP password is stored in this repository.
 
-## Production release
+## Hostinger setup
 
-Only after staging approval and the URL/redirect/backup work:
+1. In hPanel, open the live domain's dashboard.
+2. Go to **Advanced → GIT** or use the GitHub action on the website card.
+3. Connect `https://github.com/icloudsit/bicester.git`, branch `main`.
+4. Set the install path to the live domain's `public_html`.
+5. Deploy.
+6. Test the home page, service pages, legacy redirects, sitemap and form.
 
-1. Build with the production URL:
-   ```powershell
-   $env:SITE_URL='https://bicesterwindowsanddoors.co.uk'
-   node projects/bicester-windows-and-doors/site-source/build.mjs
-   ```
-2. Copy the new build over this repository's static files.
-3. Regenerate `robots.txt` and `sitemap.xml` from the production build.
-4. Remove the `Header always set X-Robots-Tag "noindex, nofollow"` line from `.htaccess`.
-5. Verify canonical URLs, sitemap, robots and the form.
-6. Take a full backup of the existing WordPress files and database.
-7. Deploy to the live domain only with explicit approval.
-8. Verify the live site and keep the previous deployment available for rollback.
+## Verified before deployment
+
+- Production build generated canonical URLs, `robots.txt` allowing indexing and a 15-URL sitemap.
+- PHP 8.3 lint passed.
+- Local PHP endpoint tests: home 200, GET endpoint 405, invalid 400, honeypot 200, mail failure 502.
+- File archive of the old WordPress `public_html` is stored outside the web root at `/domains/bicesterwindowsanddoors.co.uk/bicester-wordpress-public-html-2026-12-03.zip`.
 
 ## Rollback
 
-Hostinger Git deployment can redeploy the previous commit. For the existing WordPress site, the real rollback is the tested file and database backup. Do not rely on Git alone for the old site.
+The previous WordPress file archive is available through Hostinger File Manager. The database backup is held by the owner. Hostinger Git can redeploy a previous commit if needed.
 
-## Security
+## Post-deployment checks
 
-No SMTP passwords, `.env` files, private run records or customer enquiries are included in this repository. The PHP endpoint does not store enquiry messages on the server.
+- `https://bicesterwindowsanddoors.co.uk/` loads over HTTPS.
+- `/contact-us/` redirects to `/contact/`.
+- `/double-glazing-windows/` redirects to `/double-glazing/`.
+- `/sitemap.xml` and `/robots.txt` are correct.
+- A test enquiry reaches `info@bicesterwindowsanddoors.co.uk`.
+- The live pages are not marked noindex.
