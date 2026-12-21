@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://bicesterwindowsanddoors.co.uk/sitemap.xml
