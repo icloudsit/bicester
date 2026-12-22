@@ -35,8 +35,8 @@ DirectoryIndex index.html
 RedirectMatch 301 ^/contact-us/?$ /contact/
 RedirectMatch 301 ^/double-glazing-windows/?$ /double-glazing/
 RedirectMatch 301 ^/upvc-french-doors/?$ /french-doors/
-RedirectMatch 301 ^/upvc-sash-windows/?$ /sash-and-flush-windows/
-RedirectMatch 301 ^/flush-casement-windows/?$ /sash-and-flush-windows/
+RedirectMatch 301 ^/upvc-sash-windows/?$ /windows/
+RedirectMatch 301 ^/flush-casement-windows/?$ /windows/
 RedirectMatch 301 ^/tilt-and-turn-upvc-windows?/?$ /upvc-windows/
 RedirectMatch 301 ^/upvc-fitters-bicester/?$ /upvc-windows/
 RedirectMatch 301 ^/upvc-front-doors/?$ /doors/
@@ -47,6 +47,9 @@ RedirectMatch 301 ^/timber-doors/?$ /doors/
 RedirectMatch 301 ^/roof-lanterns/?$ /windows/
 RedirectMatch 301 ^/conservatories/?$ /
 RedirectMatch 301 ^/oxfordshire/?$ /about/
+RedirectMatch 301 ^/sash-and-flush-windows/?$ /windows/
+RedirectMatch 301 ^/double-glazing-repairs/?$ /double-glazing/
+RedirectMatch 301 ^/areas-we-cover/?$ /about/
 RedirectMatch 301 ^/sitemap_index.xml$ /sitemap.xml
 RedirectMatch 301 ^/page-sitemap1.xml$ /sitemap.xml
 RedirectMatch 301 ^/wp-sitemap.xml$ /sitemap.xml
