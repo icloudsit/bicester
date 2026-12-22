@@ -15,6 +15,9 @@ DirectoryIndex index.html
   # Matches any path whose final segment ends in -n-<digits>, e.g. /Some-Product-Name-n-701851
   RewriteRule (^|/)[^/]*-n-[0-9]+/?$ - [G,L,NC]
 
+  # Injected /reviews/ URLs (e.g. /reviews/product/1304208) are not part of this site.
+  RewriteRule ^reviews(/|$) - [G,L,NC]
+
   # Canonical host: consolidate www onto the bare domain.
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]

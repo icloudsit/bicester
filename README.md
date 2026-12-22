@@ -25,14 +25,15 @@ Deployments to `main` are published to Hostinger (`public_html`) by the live Git
 
 ## Spam URL removal (410 Gone)
 
-The old WordPress site was compromised with injected spam URLs ending in `-n-<digits>`. `.htaccess` now has, before the host and HTTPS redirects:
+The old WordPress site was compromised with injected spam URLs ending in `-n-<digits>` plus injected `/reviews/product/<id>` URLs. `.htaccess` now has, before the host and HTTPS redirects:
 
 ```apache
 RewriteRule (^|/)[^/]*-n-[0-9]+/?$ - [G,L,NC]
+RewriteRule ^reviews(/|$) - [G,L,NC]
 ErrorDocument 410 /410.html
 ```
 
-Any path whose final segment ends in `-n-` plus digits (with or without a trailing slash) returns HTTP 410 Gone. Submit the worst offending URLs in Google Search Console > Removals if faster removal is needed, then let the 410 do the long-term work.
+Any path whose final segment ends in `-n-` plus digits (with or without a trailing slash), and any path under `/reviews/`, returns HTTP 410 Gone. Submit the worst offending URLs in Google Search Console > Removals if faster removal is needed, then let the 410 do the long-term work.
 
 ## Legacy URL redirects
 
